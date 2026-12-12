@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1d2459">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Космо-Математика — учебное приложение</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="space-bg" aria-hidden="true">
+    <div class="star-layer"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <section id="screen-home" class="screen active">
+      <header class="top-bar">
+        <div class="brand">
+          <span class="brand-icon" id="home-brand-icon" aria-hidden="true">🚀</span>
+          <div>
+            <h1>Космо-Математика</h1>
+            <p class="subtitle">Тренировка счёта для юного исследователя</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button id="btn-sound-home" class="icon-pill" type="button" aria-label="Звук">
+            <span class="sound-icon">🔊</span>
+          </button>
+          <button id="btn-open-rewards" class="pill-btn gold" type="button">
+            <span>⭐</span>
+            <span id="home-stars-count">0</span>
+            <span class="pill-label">Награды</span>
+          </button>
+          <button id="btn-open-stats" class="pill-btn subtle" type="button">
+            <span>📊</span>
+            <span class="pill-label">Статистика</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="settings-strip" aria-label="Настройки сложности">
+        <div class="setting-group">
+          <span class="setting-title">Числа в примерах:</span>
+          <div class="segmented" id="seg-max-range">
+            <button type="button" class="seg-btn" data-value="10">До 10</button>
+            <button type="button" class="seg-btn active" data-value="20">До 20</button>
+          </div>
+        </div>
+        <div class="setting-group">
+          <span class="setting-title">Столбиком:</span>
+          <div class="segmented" id="seg-column-range">
+            <button type="button" class="seg-btn active" data-value="20">До 20</button>
+            <button type="button" class="seg-btn" data-value="99">До 99</button>
+          </div>
+        </div>
+      </div>
+
+      <main class="mode-grid">
+        <button class="mode-card card-blue" type="button" data-mode="add_sub">
+          <div class="mode-badge">Сложение и вычитание</div>
+          <div class="mode-preview">7 + 6 = ?</div>
+          <p class="mode-desc">Примеры с картинками-подсказками до 10 или до 20</p>
+        </button>
+
+        <button class="mode-card card-purple" type="button" data-mode="compare">
+          <div class="mode-badge">Сравнение чисел</div>
+          <div class="mode-preview">14 <span class="q-mark">?</span> 9</div>
+          <p class="mode-desc">Выбирай знаки больше &gt;, меньше &lt; или равно =</p>
+        </button>
+
+        <button class="mode-card card-teal" type="button" data-mode="missing">
+          <div class="mode-badge">Пропущенные числа</div>
+          <div class="mode-preview">5 + <span class="q-mark">?</span> = 12</div>
+          <p class="mode-desc">Найди спрятавшееся число, чтобы равенство стало верным</p>
+        </button>
+
+        <button class="mode-card card-orange" type="button" data-mode="column">
+          <div class="mode-badge">Сложение и вычитание столбиком</div>
+          <div class="mode-preview column-mini">
+            <span>13</span>
+            <span>+ 5</span>
+          </div>
+          <p class="mode-desc">Решаем в клеточках как в тетрадке: сначала единицы, потом десятки</p>
+        </button>
+
+        <button class="mode-card card-green" type="button" data-mode="sequence">
+          <div class="mode-badge">Числовой ряд</div>
+          <div class="mode-preview seq-mini">2 · 4 · 6 · <span class="q-mark">?</span> · 10</div>
+          <p class="mode-desc">Заполняй пустые ячейки, когда числа идут по порядку</p>
+        </button>
+
+        <button class="mode-card card-mix" type="button" data-mode="mix">
+          <div class="mix-left">
+            <div class="mode-badge">Космический полёт (Микс)</div>
+            <p class="mode-desc">Все 5 видов заданий по очереди — собери больше звёздочек!</p>
+          </div>
+          <div class="mix-icon" aria-hidden="true">🪐✨</div>
+        </button>
+      </main>
+    </section>
+
+    <!-- ЭКРАН ТРЕНИРОВКИ -->
+    <section id="screen-game" class="screen">
+      <header class="game-header">
+        <button id="btn-back-home" class="pill-btn subtle" type="button">⬅️ Меню</button>
+
+        <div class="progress-track" aria-label="Прогресс задания">
+          <div class="progress-stars" id="progress-dots"></div>
+          <div class="progress-label">
+            <span id="progress-text">Задание 1 из 10</span>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button id="btn-sound-game" class="icon-pill" type="button" aria-label="Звук">
+            <span class="sound-icon">🔊</span>
+          </button>
+          <div class="session-stars">
+            <span>⭐</span>
+            <span id="session-stars-count">0</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="game-workspace">
+        <div class="task-column">
+          <div class="task-card" id="task-card">
+            <div class="task-meta">
+              <span class="task-tag" id="task-tag">Сложение</span>
+              <button id="btn-hint" class="hint-btn" type="button">💡 Подсказка</button>
+            </div>
+            <p class="task-instruction" id="task-instruction">Посчитай и введи ответ</p>
+
+            <div class="problem-stage" id="problem-stage"></div>
+
+            <div class="feedback-banner" id="feedback-banner" aria-live="polite"></div>
+
+            <div class="hint-panel hidden" id="hint-panel"></div>
+          </div>
+        </div>
+
+        <div class="input-column">
+          <!-- Цифровая клавиатура (для add_sub, missing, column) -->
+          <div id="keypad-num" class="keypad-num">
+            <button type="button" class="key-btn" data-key="1">1</button>
+            <button type="button" class="key-btn" data-key="2">2</button>
+            <button type="button" class="key-btn" data-key="3">3</button>
+            <button type="button" class="key-btn" data-key="4">4</button>
+            <button type="button" class="key-btn" data-key="5">5</button>
+            <button type="button" class="key-btn" data-key="6">6</button>
+            <button type="button" class="key-btn" data-key="7">7</button>
+            <button type="button" class="key-btn" data-key="8">8</button>
+            <button type="button" class="key-btn" data-key="9">9</button>
+            <button type="button" class="key-btn key-clear" data-key="backspace" aria-label="Стереть">⌫</button>
+            <button type="button" class="key-btn" data-key="0">0</button>
+            <button type="button" class="key-btn key-submit" data-key="submit">Готово ✓</button>
+          </div>
+
+          <!-- Кнопки сравнения (<, =, >) -->
+          <div id="keypad-compare" class="keypad-compare hidden">
+            <button type="button" class="compare-btn" data-sign="<">
+              <span class="compare-symbol">&lt;</span>
+              <span class="compare-word">Меньше</span>
+            </button>
+            <button type="button" class="compare-btn" data-sign="=">
+              <span class="compare-symbol">=</span>
+              <span class="compare-word">Равно</span>
+            </button>
+            <button type="button" class="compare-btn" data-sign=">">
+              <span class="compare-symbol">&gt;</span>
+              <span class="compare-word">Больше</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЭКРАН ЗАВЕРШЕНИЯ СЕРИИ -->
+    <section id="screen-result" class="screen">
+      <div class="result-card">
+        <div class="result-rocket" id="result-hero-icon">🛸</div>
+        <h2>Полёт выполнен!</h2>
+        <p class="result-subtitle" id="result-subtitle">Отличная работа, космонавт!</p>
+
+        <div class="result-stats">
+          <div class="stat-box">
+            <span class="stat-val" id="res-correct">0 / 10</span>
+            <span class="stat-lbl">Решено верно</span>
+          </div>
+          <div class="stat-box gold-box">
+            <span class="stat-val" id="res-stars">+0 ⭐</span>
+            <span class="stat-lbl">Получено звёзд</span>
+          </div>
+        </div>
+
+        <div id="res-new-sticker" class="new-sticker-banner hidden"></div>
+
+        <div class="result-actions">
+          <button id="btn-play-again" class="big-action primary" type="button">🚀 Ещё 10 заданий</button>
+          <button id="btn-result-home" class="big-action secondary" type="button">🏠 В меню</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЭКРАН НАГРАД -->
+    <section id="screen-rewards" class="screen">
+      <header class="top-bar">
+        <button id="btn-rewards-back" class="pill-btn subtle" type="button">⬅️ Меню</button>
+        <h2>Коллекция героев</h2>
+        <div class="pill-btn gold static">
+          <span>⭐</span>
+          <span id="rewards-stars-count">0</span>
+        </div>
+      </header>
+      <p class="screen-lead">Нажми на открытого героя, чтобы выбрать его своей иконкой! Он будет радоваться каждому верному ответу.</p>
+      <div class="rewards-grid" id="rewards-grid"></div>
+    </section>
+
+    <!-- ЭКРАН СТАТИСТИКИ ДЛЯ РОДИТЕЛЕЙ -->
+    <section id="screen-stats" class="screen">
+      <header class="top-bar">
+        <button id="btn-stats-back" class="pill-btn subtle" type="button">⬅️ Меню</button>
+        <h2>Успехи ребёнка</h2>
+        <button id="btn-reset-stats" class="pill-btn danger" type="button">Сбросить</button>
+      </header>
+
+      <div class="stats-summary" id="stats-summary"></div>
+      <div class="stats-topics" id="stats-topics"></div>
+
+      <div class="tablet-tip">
+        <h3>💡 Как установить на планшет Redmi Pad SE как приложение</h3>
+        <p>Откройте эту страницу в браузере <strong>Chrome</strong> на планшете, нажмите меню <strong>⋮</strong> (три точки справа вверху) и выберите <strong>«Добавить на главный экран»</strong> (или «Установить приложение»). Иконка «Космо-Математика» появится на рабочем столе и будет работать даже без интернета.</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="./js/sound.js" defer></script>
+  <script src="./js/storage.js" defer></script>
+  <script src="./js/rewards-art.js" defer></script>
+  <script src="./js/generators.js" defer></script>
+  <script src="./js/hints.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
